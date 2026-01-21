@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Kumar Gupta - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(to right, #c084fc, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #c084fc;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #d1d5db;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #0f172a;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 16px;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px;
+            color: #d1d5db;
+            text-decoration: none;
+            text-transform: capitalize;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 128px 20px 80px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #d8b4fe;
+            margin-bottom: 16px;
+        }
+
+        .hero .description {
+            font-size: 1.125rem;
+            color: #9ca3af;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .social-links a {
+            color: #d1d5db;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #c084fc;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 48px;
+            color: #fff;
+        }
+
+        .section-icon {
+            color: #c084fc;
+            margin-right: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #d8b4fe;
+            margin-bottom: 16px;
+        }
+
+        .card h4 {
+            font-size: 1.25rem;
+            color: #d8b4fe;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .year {
+            color: #9ca3af;
+        }
+
+        /* Tech Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tech-tag {
+            padding: 6px 12px;
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-category {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.25rem;
+            color: #d8b4fe;
+            margin-bottom: 16px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            padding: 8px 16px;
+            background: rgba(168, 85, 247, 0.1);
+            color: #d1d5db;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        /* Project List */
+        ul.project-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.project-list li {
+            color: #d1d5db;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        ul.project-list li:before {
+            content: "•";
+            color: #c084fc;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Contact */
+        .contact-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 48px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card p {
+            font-size: 1.125rem;
+            color: #d1d5db;
+            margin-bottom: 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d8b4fe;
+            text-decoration: none;
+            font-size: 1.125rem;
+            transition: color 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: #c084fc;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn:hover {
+            background: rgba(168, 85, 247, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            color: #9ca3af;
+        }
+
+        /* Hidden sections */
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.25rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">YKG</div>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link active" onclick="showSection('about')">About</a></li>
+                <li><a href="#projects" class="nav-link" onclick="showSection('projects')">Projects</a></li>
+                <li><a href="#skills" class="nav-link" onclick="showSection('skills')">Skills</a></li>
+                <li><a href="#contact" class="nav-link" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" class="active" onclick="showSection('about')">About</a>
+            <a href="#projects" onclick="showSection('projects')">Projects</a>
+            <a href="#skills" onclick="showSection('skills')">Skills</a>
+            <a href="#contact" onclick="showSection('contact')">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Yash Kumar Gupta</h1>
+        <p class="subtitle">Computer Science & Engineering Student</p>
+        <p class="description">
+            Passionate about creating innovative solutions and building scalable web applications
+        </p>
+        
+        <div class="social-links">
+            <a href="https://github.com/yashk9844" target="_blank" aria-label="GitHub">
+                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/yashk9844" target="_blank" aria-label="LinkedIn">
+                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+            </a>
+            <a href="mailto:yashk9844@gmail.com" aria-label="Email">
+                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="contact-info">
+            <div>📍 Dhanbad, Jharkhand</div>
+            <div>📱 +91-7209851980</div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about-section" class="section-content active">
+        <h2><span class="section-icon">👤</span>About Me</h2>
+        
+        <div class="card">
+            <p style="font-size: 1.125rem; line-height: 1.8;">
+                As a diligent BE student specializing in Computer Science and Engineering, I leverage my technical skills and innovative mindset to create cutting-edge solutions. I thrive in dynamic environments where I can continuously learn and grow, collaborating with teams to tackle complex challenges and make meaningful contributions to the industry.
+            </p>
+        </div>
+
+        <h3 style="font-size: 1.75rem; margin-bottom: 24px; color: #fff;">🎓 Education</h3>
+        
+        <div class="card">
+            <div class="card-header">
+                <h4>Chandigarh University</h4>
+                <span class="year">Aug 2022 - June 2026</span>
+            </div>
+            <p>B.E. in Computer Science and Engineering</p>
+            <p style="color: #9ca3af;">CGPA: 6.992 | Mohali, Punjab</p>
+        </div>
+
+        <div class="card">
+            <h4>Guru Govind Singh Public School</h4>
+            <p>CBSE 12th - 65.8% (2020-2021)</p>
+            <p>CBSE 10th - 76.8% (2018-2019)</p>
+            <p style="color: #9ca3af;">Dhanbad, Jharkhand</p>
+        </div>
+
+        <div class="card">
+            <h4>💼 Extracurricular</h4>
+            <p style="font-weight: 500; margin-top: 12px;">Co-Manager - Crypto Connect Club</p>
+            <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 12px;">Chandigarh University | 2024 - Present</p>
+            <p>Organized and managed expert talks, workshops, and technical events. Demonstrated strong leadership, coordination, and communication skills while fostering a collaborative learning environment.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects-section" class="section-content">
+        <h2><span class="section-icon">💻</span>Projects</h2>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Real-Time Chat Application</h3>
+                <span class="year">2025</span>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Socket.IO</span>
+            </div>
+            <ul class="project-list">
+                <li>Developed real-time chat using Socket.IO for instant bi-directional messaging</li>
+                <li>Built RESTful APIs with Node.js and Express.js for authentication and message handling</li>
+                <li>Implemented WebSocket-based updates for message delivery, typing indicators, and online status</li>
+                <li>Ensured scalable communication using Socket.IO rooms and events</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Weather Detection System</h3>
+                <span class="year">2025</span>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">OpenWeatherMap API</span>
+            </div>
+            <ul class="project-list">
+                <li>Enhanced UX with location search, current conditions, and weather icons</li>
+                <li>Showcased problem-solving and debugging skills throughout development</li>
+                <li>Practiced version control using Git & GitHub</li>
+                <li>Reinforced API integration and asynchronous programming skills</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>To-Do List Application</h3>
+                <span class="year">2024</span>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+            </div>
+            <ul class="project-list">
+                <li>Developed fully functional To-Do List using vanilla JavaScript</li>
+                <li>Implemented task creation, deletion, completion toggling, and filtering</li>
+                <li>Designed clean, responsive UI using CSS Flexbox/Grid</li>
+                <li>Applied DOM manipulation and event handling for real-time updates</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills-section" class="section-content">
+        <h2><span class="section-icon">🛠️</span>Skills & Coursework</h2>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Programming Languages</h3>
+                <div class="skill-items">
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">C++</span>
+                    <span class="skill-item">SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Web Technologies</h3>
+                <div class="skill-items">
+                    <span class="skill-item">HTML</span>
+                    <span class="skill-item">CSS</span>
+                    <span class="skill-item">ReactJs</span>
+                    <span class="skill-item">Node.js</span>
+                    <span class="skill-item">Express</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Databases</h3>
+                <div class="skill-items">
+                    <span class="skill-item">MongoDB</span>
+                    <span class="skill-item">Database Management Systems</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Core Concepts</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Data Structures & Algorithms</span>
+                    <span class="skill-item">OOP</span>
+                    <span class="skill-item">Operating Systems</span>
+                    <span class="skill-item">Computer Networks</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Tools</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Git</span>
+                    <span class="skill-item">GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section-content">
+        <h2 style="text-align: center;"><span class="section-icon">✉️</span>Get In Touch</h2>
+        
+        <div class="contact-card">
+            <p>
+                I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:yashk9844@gmail.com">
+                    ✉️ yashk9844@gmail.com
+                </a>
+                <a href="tel:+917209851980">
+                    📱 +91-7209851980
+                </a>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="https://github.com/yashk9844" target="_blank" class="btn">
+                    GitHub →
+                </a>
+                <a href="https://linkedin.com/in/yashk9844" target="_blank" class="btn">
+                    LinkedIn →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Yash Kumar Gupta. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelectorAll('.mobile-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
