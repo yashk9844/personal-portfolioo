@@ -222,6 +222,12 @@
             color: #9ca3af;
         }
 
+        .live-demo {
+            color: #c084fc;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
         /* Tech Tags */
         .tech-tags {
             display: flex;
@@ -413,6 +419,7 @@
             <div class="logo">YKG</div>
             <ul class="nav-links">
                 <li><a href="#about" class="nav-link active" onclick="showSection('about')">About</a></li>
+                <li><a href="#experience" class="nav-link" onclick="showSection('experience')">Experience</a></li>
                 <li><a href="#projects" class="nav-link" onclick="showSection('projects')">Projects</a></li>
                 <li><a href="#skills" class="nav-link" onclick="showSection('skills')">Skills</a></li>
                 <li><a href="#contact" class="nav-link" onclick="showSection('contact')">Contact</a></li>
@@ -421,6 +428,7 @@
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <a href="#about" class="active" onclick="showSection('about')">About</a>
+            <a href="#experience" onclick="showSection('experience')">Experience</a>
             <a href="#projects" onclick="showSection('projects')">Projects</a>
             <a href="#skills" onclick="showSection('skills')">Skills</a>
             <a href="#contact" onclick="showSection('contact')">Contact</a>
@@ -430,9 +438,9 @@
     <!-- Hero Section -->
     <div class="hero">
         <h1>Yash Kumar Gupta</h1>
-        <p class="subtitle">Computer Science & Engineering Student</p>
+        <p class="subtitle">Software Developer</p>
         <p class="description">
-            Passionate about creating innovative solutions and building scalable web applications
+            Software Developer skilled in building scalable web applications using React, Node.js, Express.js, MongoDB, JavaScript, and TypeScript. Strong in API integration, reusable architecture, clean code, and solving real-world problems with efficient, user-focused solutions.
         </p>
         
         <div class="social-links">
@@ -465,7 +473,7 @@
         
         <div class="card">
             <p style="font-size: 1.125rem; line-height: 1.8;">
-                As a diligent BE student specializing in Computer Science and Engineering, I leverage my technical skills and innovative mindset to create cutting-edge solutions. I thrive in dynamic environments where I can continuously learn and grow, collaborating with teams to tackle complex challenges and make meaningful contributions to the industry.
+                Software Developer skilled in building scalable web applications using React, Node.js, Express.js, MongoDB, JavaScript, and TypeScript. Strong in API integration, reusable architecture, clean code, and solving real-world problems with efficient and user-focused solutions.
             </p>
         </div>
 
@@ -477,13 +485,13 @@
                 <span class="year">Aug 2022 - June 2026</span>
             </div>
             <p>B.E. in Computer Science and Engineering</p>
-            <p style="color: #9ca3af;">CGPA: 6.992 | Mohali, Punjab</p>
+            <p style="color: #9ca3af;">CGPA: 7.2 | Mohali, Punjab</p>
         </div>
 
         <div class="card">
             <h4>Guru Govind Singh Public School</h4>
-            <p>CBSE 12th - 65.8% (2020-2021)</p>
-            <p>CBSE 10th - 76.8% (2018-2019)</p>
+            <p>CBSE 12th - 68.8% (2021)</p>
+            <p>CBSE 10th - 80% (2019)</p>
             <p style="color: #9ca3af;">Dhanbad, Jharkhand</p>
         </div>
 
@@ -491,14 +499,77 @@
             <h4>💼 Extracurricular</h4>
             <p style="font-weight: 500; margin-top: 12px;">Co-Manager - Crypto Connect Club</p>
             <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 12px;">Chandigarh University | 2024 - Present</p>
-            <p>Organized and managed expert talks, workshops, and technical events. Demonstrated strong leadership, coordination, and communication skills while fostering a collaborative learning environment.</p>
+            <p>Organized workshops and technical events. Managed team coordination and event execution, demonstrating strong leadership and communication skills.</p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience-section" class="section-content">
+        <h2><span class="section-icon">💼</span>Internship Experience</h2>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Designoweb Technologies</h3>
+                <span class="year">Feb 2026 - Present</span>
+            </div>
+            <p style="font-weight: 500; color: #d8b4fe; margin-bottom: 16px;">Software Development Intern</p>
+            <div class="tech-tags">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Tailwind CSS</span>
+            </div>
+            <ul class="project-list">
+                <li>Developed responsive web interfaces using JavaScript, TypeScript, React, and Tailwind CSS</li>
+                <li>Built reusable UI components and converted UI/UX designs into performant frontend code</li>
+                <li>Integrated REST APIs with backend teams and improved application workflows</li>
+                <li>Used Git, GitHub, and clean coding practices for maintainable development</li>
+            </ul>
         </div>
     </section>
 
     <!-- Projects Section -->
     <section id="projects-section" class="section-content">
         <h2><span class="section-icon">💻</span>Projects</h2>
-        
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Smartporters</h3>
+                <a href="http://13.48.181.43/" class="live-demo">Live Demo →</a>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">MongoDB</span>
+            </div>
+            <ul class="project-list">
+                <li>Developed a logistics and baggage management platform with role-based modules for admin, dispatcher, storage manager, and baggage handlers</li>
+                <li>Built reusable UI components, dynamic tables, multi-step workflows, and responsive dashboards using React and TypeScript</li>
+                <li>Integrated REST APIs, itinerary management, authentication flow, pagination, filtering, and Google Maps-based live tracking</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>QuickGig</h3>
+                <a href="https://quick-gig-eight.vercel.app/" class="live-demo">Live Demo →</a>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Socket.io</span>
+            </div>
+            <ul class="project-list">
+                <li>Built a location-based freelancing platform matching clients and freelancers within a 5 km radius</li>
+                <li>Implemented real-time anonymous chat using WebSockets and designed REST APIs with authentication flow</li>
+                <li>Deployed full-stack application with scalable backend structure and production-ready configuration</li>
+            </ul>
+        </div>
+
         <div class="card">
             <div class="card-header">
                 <h3>Real-Time Chat Application</h3>
@@ -518,43 +589,6 @@
                 <li>Ensured scalable communication using Socket.IO rooms and events</li>
             </ul>
         </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3>Weather Detection System</h3>
-                <span class="year">2025</span>
-            </div>
-            <div class="tech-tags">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">OpenWeatherMap API</span>
-            </div>
-            <ul class="project-list">
-                <li>Enhanced UX with location search, current conditions, and weather icons</li>
-                <li>Showcased problem-solving and debugging skills throughout development</li>
-                <li>Practiced version control using Git & GitHub</li>
-                <li>Reinforced API integration and asynchronous programming skills</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3>To-Do List Application</h3>
-                <span class="year">2024</span>
-            </div>
-            <div class="tech-tags">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JavaScript</span>
-            </div>
-            <ul class="project-list">
-                <li>Developed fully functional To-Do List using vanilla JavaScript</li>
-                <li>Implemented task creation, deletion, completion toggling, and filtering</li>
-                <li>Designed clean, responsive UI using CSS Flexbox/Grid</li>
-                <li>Applied DOM manipulation and event handling for real-time updates</li>
-            </ul>
-        </div>
     </section>
 
     <!-- Skills Section -->
@@ -566,6 +600,7 @@
                 <h3>Programming Languages</h3>
                 <div class="skill-items">
                     <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">TypeScript</span>
                     <span class="skill-item">C++</span>
                     <span class="skill-item">SQL</span>
                 </div>
@@ -576,9 +611,9 @@
                 <div class="skill-items">
                     <span class="skill-item">HTML</span>
                     <span class="skill-item">CSS</span>
-                    <span class="skill-item">ReactJs</span>
+                    <span class="skill-item">ReactJS</span>
                     <span class="skill-item">Node.js</span>
-                    <span class="skill-item">Express</span>
+                    <span class="skill-item">Express.js</span>
                 </div>
             </div>
 
@@ -586,14 +621,16 @@
                 <h3>Databases</h3>
                 <div class="skill-items">
                     <span class="skill-item">MongoDB</span>
-                    <span class="skill-item">Database Management Systems</span>
+                    <span class="skill-item">SQL</span>
+                    <span class="skill-item">DBMS</span>
                 </div>
             </div>
 
             <div class="skill-category">
                 <h3>Core Concepts</h3>
                 <div class="skill-items">
-                    <span class="skill-item">Data Structures & Algorithms</span>
+                    <span class="skill-item">Data Structures</span>
+                    <span class="skill-item">Algorithms</span>
                     <span class="skill-item">OOP</span>
                     <span class="skill-item">Operating Systems</span>
                     <span class="skill-item">Computer Networks</span>
@@ -641,7 +678,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2025 Yash Kumar Gupta. All rights reserved.</p>
+        <p>© 2026 Yash Kumar Gupta. All rights reserved.</p>
     </footer>
 
     <script>
